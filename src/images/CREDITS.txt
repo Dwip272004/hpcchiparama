@@ -1,0 +1,23 @@
+Photos from lummi.ai (free license, https://www.lummi.ai/license). Attribution not required.
+
+hero-chip.webp  106 KB  https://assets.lummi.ai/assets/QmR63VzrhRFtR1L96QkHPwcAMnpy4GMpG1UKvrnLwgJqzv?auto=format&fm=webp&w=2000&q=68
+die.webp  508 KB  https://assets.lummi.ai/assets/QmTuatLrpP38GssbZcMe5cT9wJJn9UKBF314vWBuPK1zJx?auto=format&fm=webp&w=1400&q=68
+silver-die.webp  144 KB  https://assets.lummi.ai/assets/Qmci9hECM492D1T3sQCFrZ9osoxwmsz2WwFwxMbu9MjbkR?auto=format&fm=webp&w=1400&q=68
+connectors.webp  145 KB  https://assets.lummi.ai/assets/QmQZ91qt7xehS2CHisBsJjy4tddJi35pkXvvnKNwLDAX3k?auto=format&fm=webp&w=1400&q=68
+socket.webp  92 KB  https://assets.lummi.ai/assets/QmZ6EeegU4vazdUnZ6qtMMa7hDuiAi4axPdELmBTjKmsWA?auto=format&fm=webp&w=1400&q=68
+traces.webp  62 KB  https://assets.lummi.ai/assets/Qmc8nuYLUerDAM1hiMEPBuTFWTLCgt4sJUK51iVk5SKf98?auto=format&fm=webp&w=1400&q=68
+board-glow.webp  112 KB  https://assets.lummi.ai/assets/QmbhT72uddNKCnSssX33pXmggJhngnMuud6ugFRZsuoYtj?auto=format&fm=webp&w=1400&q=68
+bench.webp  305 KB  https://assets.lummi.ai/assets/QmRBPh34GbXmYVzkamkdqkq5CS4GXeFuQCQfRtLjoZykZQ?auto=format&fm=webp&w=1400&q=68
+data-hall.webp  157 KB  https://assets.lummi.ai/assets/QmTkorZgCcevsza7Az8S77VgTMFZgw31J1YPzmyL65MWLB?auto=format&fm=webp&w=2000&q=68
+racks.webp  169 KB  https://assets.lummi.ai/assets/QmYYCRNaQq9FgH7HmXBHYpSkp4Mrht8bjCGeGVKggWyh2U?auto=format&fm=webp&w=1400&q=68
+team.webp  90 KB  https://assets.lummi.ai/assets/QmfKL7NxZqpifNUZhMtrVJxf4w1Yaj2h14FGER5LCZTmJg?auto=format&fm=webp&w=1400&q=68
+planning.webp  95 KB  https://assets.lummi.ai/assets/QmYgbK2rGX1M9Njx1RitMd3JuERCotBHVaqPptQDLvgw6G?auto=format&fm=webp&w=1400&q=68
+automotive.webp  141 KB  https://assets.lummi.ai/assets/QmWdPJjNLq7yGQNwJLCt4nouhikDFq4xgfCjzQJqQTMtBP?auto=format&fm=webp&w=1400&q=68
+robotics.webp  69 KB  https://assets.lummi.ai/assets/QmQtZ6Rdt7ggpZeCKoddPsSKA5ADyDiuAsbeZBFkYidVsG?auto=format&fm=webp&w=1400&q=68
+roundtable.webp  https://assets.lummi.ai/assets/QmXLBaXzmVDmHCLEAvbeBNnLmvk7geSjX8Jo76q298TGA4?auto=format&fm=webp&w=1100&q=62
+designer.webp  https://assets.lummi.ai/assets/QmUmSQwCdUA1Cpyh4CXZMV7vd5QbSP3GvwCVCpP6qSCCeg?auto=format&fm=webp&w=1100&q=62
+lab.webp  https://assets.lummi.ai/assets/QmPEKDRPAdZw97HAmPpY4LKPgh39WDhkrfn9F73Y4LFiAT?auto=format&fm=webp&w=1100&q=62
+meeting.webp  https://assets.lummi.ai/assets/QmT82V67rRcrujn6aWP4azZW1HVuG4PLzuC8VgDBetrSJb?auto=format&fm=webp&w=1100&q=62
+
+Leader photos from https://chiparama.com (company site):
+saurabh.webp, prashant.webp, nupur.webp

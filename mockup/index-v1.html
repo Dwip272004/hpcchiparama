@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HPC-Chiparama | Semiconductor engineering, from architecture to silicon</title>
+<style>
+  :root{
+    --ink:#0b1020; --ink-2:#121a31; --paper:#f6f7fb; --card:#fff;
+    --text:#141a2b; --muted:#545d75; --line:#dfe3ee;
+    --blue:#2559e8; --teal:#2fd3c5; --gold:#f2c14e;
+    --on-dark:#eef1fa; --on-dark-muted:#aab3cc;
+    --wrap:1180px; --r:14px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--paper);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:12px;top:12px;z-index:20;background:#fff;color:#000;padding:8px 14px;border-radius:8px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.92);backdrop-filter:blur(10px);color:var(--on-dark);border-bottom:1px solid rgba(255,255,255,.08)}
+  .bar{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;letter-spacing:-.02em;white-space:nowrap}
+  .logo i{font-style:normal;color:var(--gold)}
+  .logo svg{width:30px;height:30px}
+  nav ul{display:flex;gap:26px;list-style:none;font-size:.93rem;color:var(--on-dark-muted)}
+  nav a:hover{color:#fff}
+  .menu{display:none;background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .primary{background:var(--blue);color:#fff}
+  .ghost{border-color:rgba(255,255,255,.3);color:#fff}
+  header .btn{min-height:40px;padding:0 18px}
+
+  .dark{background:var(--ink);color:var(--on-dark)}
+  .hero{position:relative;overflow:hidden;padding:clamp(56px,8vw,112px) 0 clamp(48px,6vw,80px);
+    background:radial-gradient(900px 500px at 85% 20%,rgba(37,89,232,.35),transparent 70%),radial-gradient(600px 400px at 0 100%,rgba(47,211,197,.14),transparent 70%),var(--ink)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(#000,transparent)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+  .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+  h1{font-size:clamp(2.3rem,5.4vw,4.1rem);line-height:1.06;letter-spacing:-.035em;font-weight:800}
+  h1 span{background:linear-gradient(90deg,#7ea2ff,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(1.02rem,1.5vw,1.18rem);color:var(--on-dark-muted);max-width:56ch;margin:22px 0 30px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{width:100%;max-width:400px;justify-self:end}
+  .merger{margin-top:56px;padding:18px 22px;border:1px solid rgba(242,193,78,.35);border-radius:var(--r);background:rgba(242,193,78,.07);grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+  .merger b{color:var(--gold)}
+
+  section{padding:clamp(60px,8vw,104px) 0}
+  h2{font-size:clamp(1.75rem,3.4vw,2.6rem);line-height:1.15;letter-spacing:-.025em;margin-bottom:14px}
+  .intro{color:var(--muted);max-width:62ch;margin-bottom:40px}
+  .dark .intro{color:var(--on-dark-muted)}
+  section .eyebrow{color:var(--blue)}
+  section.dark .eyebrow{color:var(--teal)}
+
+  .flow{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;counter-reset:s}
+  .flow li{counter-increment:s;border-top:2px solid var(--line);padding-top:16px;position:relative;font-weight:600;font-size:.93rem;line-height:1.35}
+  .flow li::before{content:"0" counter(s);display:block;font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-bottom:6px;font-weight:400}
+  .flow li::after{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:2px;background:var(--blue)}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(20,26,43,.1)}
+  .card h3{font-size:1.25rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.95rem}
+  .card ul{list-style:none;margin-top:18px;border-top:1px solid var(--line)}
+  .card li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+  .card .more{display:inline-block;margin-top:18px;color:var(--blue);font-weight:600;font-size:.92rem}
+
+  .dark .card{background:var(--ink-2);border-color:rgba(255,255,255,.09)}
+  .dark .card p{color:var(--on-dark-muted)}
+  .tag{font-family:var(--mono);font-size:.74rem;color:var(--gold);display:block;margin-bottom:12px}
+
+  .pills{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+  .pills li{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:500;font-size:.95rem}
+
+  .people{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .person{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 14px;text-align:center}
+  .avatar{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;font-weight:700}
+  .person strong{display:block;font-size:.98rem}
+  .tbc{display:inline-block;margin-top:6px;font-size:.75rem;color:#7a5400;background:#fff3d1;border-radius:6px;padding:2px 8px}
+
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  dl{display:grid;gap:14px;margin-top:8px}
+  dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+  form{background:#fff;color:var(--text);border-radius:var(--r);padding:28px;display:grid;gap:14px}
+  label{display:grid;gap:6px;font-size:.88rem;font-weight:600}
+  input,select,textarea{font:inherit;font-weight:400;padding:11px 12px;border:1px solid #c6ccdb;border-radius:8px;width:100%;background:#fff;color:var(--text)}
+  .note{font-size:.85rem;color:var(--muted)}
+
+  footer{background:#070b17;color:var(--on-dark-muted);padding:52px 0 28px;font-size:.9rem}
+  .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+  footer h4{color:#fff;margin-bottom:10px;font-size:.9rem}
+  footer ul{list-style:none;display:grid;gap:6px}
+  .legal{border-top:1px solid rgba(255,255,255,.09);margin-top:36px;padding-top:20px}
+
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+  .js .reveal.in{opacity:1;transform:none}
+
+  .btn{white-space:nowrap}
+  @media (max-width:1140px){header .bar>.btn{display:none}}
+  @media (max-width:1000px){
+    .hero .wrap{grid-template-columns:1fr}
+    .chip{display:none}
+    .flow{grid-template-columns:repeat(4,1fr);row-gap:28px}
+    .grid3{grid-template-columns:1fr}
+    .people{grid-template-columns:repeat(3,1fr)}
+    .contact{grid-template-columns:1fr}
+    .menu{display:block}
+    header .bar>.btn{display:none}
+    nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--ink);padding:8px 20px 18px}
+    nav.open{display:block}
+    nav ul{flex-direction:column;gap:0}
+    nav a{display:block;padding:11px 0}
+  }
+  @media (max-width:620px){
+    .flow{grid-template-columns:repeat(2,1fr)}
+    .people{grid-template-columns:repeat(2,1fr)}
+    .foot{grid-template-columns:1fr 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+    .js .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#main">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" rx="4" fill="#2559e8"/><rect x="12" y="12" width="8" height="8" rx="2" fill="#f2c14e"/><path d="M11 2v5M16 2v5M21 2v5M11 25v5M16 25v5M21 25v5M2 11h5M2 16h5M2 21h5M25 11h5M25 16h5M25 21h5" stroke="#2fd3c5" stroke-width="1.6"/></svg>
+      <span>HPC<i>-</i>Chiparama</span>
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#engineering">Talent</a></li>
+        <li><a href="#engineering">Solutions</a></li>
+        <li><a href="#company">Company</a></li>
+        <li><a href="#insights">Insights</a></li>
+        <li><a href="#contact">Careers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn primary" href="#contact">Discuss your program</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero dark">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Semiconductor engineering · US and India</p>
+        <h1>From architecture to silicon, <span>with one partner.</span></h1>
+        <p class="lead">HPC-Chiparama brings senior-led chip design teams, analog and mixed-signal expertise, and the tools, IP and people your program needs.</p>
+        <div class="actions">
+          <a class="btn primary" href="#contact">Discuss your program</a>
+          <a class="btn ghost" href="#contact">Join our team</a>
+        </div>
+      </div>
+      <svg class="chip" viewBox="0 0 400 400" role="img" aria-label="Illustration of a chip floorplan">
+        <g stroke="#2fd3c5" stroke-width="2" opacity=".55" fill="none">
+          <path d="M110 60V10M160 60V25M200 60V5M240 60V25M290 60V10M110 340v50M160 340v35M200 340v55M240 340v35M290 340v50M60 110H10M60 160H25M60 200H5M60 240H25M60 290H10M340 110h50M340 160h35M340 200h55M340 240h35M340 290h50"/>
+        </g>
+        <rect x="60" y="60" width="280" height="280" rx="22" fill="#121a31" stroke="#3b4a78" stroke-width="2"/>
+        <g font-family="ui-monospace,Menlo,monospace" font-size="13" fill="#eef1fa" text-anchor="middle">
+          <rect x="84" y="84" width="140" height="96" rx="8" fill="#2559e8"/><text x="154" y="137">DIGITAL</text>
+          <rect x="234" y="84" width="82" height="96" rx="8" fill="#1d2a50"/><text x="275" y="137">SRAM</text>
+          <rect x="84" y="190" width="82" height="126" rx="8" fill="#1d2a50"/><text x="125" y="258">SERDES</text>
+          <rect x="176" y="190" width="140" height="58" rx="8" fill="#f2c14e"/><text x="246" y="224" fill="#141a2b">ANALOG</text>
+          <rect x="176" y="258" width="140" height="58" rx="8" fill="#16766f"/><text x="246" y="292">DFT</text>
+        </g>
+      </svg>
+      <p class="merger"><b>Two companies, one team.</b> HPC Americas Consulting, established 2014, and Chiparama are now HPC-Chiparama.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="eyebrow">The silicon lifecycle</p>
+      <h2>Join at any stage, or hand us the whole flow.</h2>
+      <p class="intro">Our teams work across the path from first specification to bring-up in the lab.</p>
+      <ol class="flow">
+        <li>Specification</li><li>Design</li><li>Verification</li><li>Test architecture</li><li>Implementation</li><li>Pre-silicon</li><li>Bring-up</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="engineering" style="padding-top:0">
+    <div class="wrap reveal">
+      <p class="eyebrow">What we do</p>
+      <h2>Engineering, talent and solutions.</h2>
+      <p class="intro">Buy a defined outcome, add specialists to your team, or get help with the things around the design.</p>
+      <div class="grid3">
+        <article class="card">
+          <h3>Engineering</h3>
+          <p>Design and verification, led by senior engineers.</p>
+          <ul><li>ASIC turnkey, idea to silicon</li><li>RTL, architecture and verification</li><li>DFT, physical design and STA</li><li>Analog and mixed-signal</li><li>FPGA, emulation and embedded</li></ul>
+          <a class="more" href="#contact">Discuss a design need →</a>
+        </article>
+        <article class="card">
+          <h3>Talent</h3>
+          <p>Hardware and software specialists, on the model that fits.</p>
+          <ul><li>Resource augmentation</li><li>Contract-to-hire</li><li>Extended team</li><li>Managed service</li><li>Startup Workforce</li></ul>
+          <a class="more" href="#contact">Build your team →</a>
+        </article>
+        <article class="card">
+          <h3>Solutions</h3>
+          <p>Support for buying tools and IP and for running cloud workloads.</p>
+          <ul><li>IP and EDA vendor selection</li><li>IP qualification</li><li>Licensing negotiation</li><li>Cloud and DevOps engineering</li><li>Solutions architecture</li></ul>
+          <a class="more" href="#contact">Talk about solutions →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap reveal">
+      <p class="eyebrow">How we engage</p>
+      <h2>Three ways to work with us.</h2>
+      <p class="intro">Choose the level of ownership you want to hand over.</p>
+      <div class="grid3">
+        <article class="card"><span class="tag">01</span><h3>Defined SOW</h3><p>We own an agreed scope, with clear deliverables and milestones.</p></article>
+        <article class="card"><span class="tag">02</span><h3>Specialist augmentation</h3><p>Our engineers join your team and work inside your flow.</p></article>
+        <article class="card"><span class="tag">03</span><h3>Build–Operate–Transfer</h3><p>We build a team, run it, then hand it over to you.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="eyebrow">Markets</p>
+      <h2>Silicon for products that ship.</h2>
+      <p class="intro">Programs we design for.</p>
+      <ul class="pills">
+        <li>AI and machine learning</li><li>Automotive</li><li>Industrial</li><li>IoT</li><li>Consumer</li><li>Image and video processing</li><li>5G</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="company" style="padding-top:0">
+    <div class="wrap reveal">
+      <p class="eyebrow">Leadership</p>
+      <h2>The combined team.</h2>
+      <p class="intro">Photos, titles and order are placeholders until you confirm them.</p>
+      <div class="people">
+        <div class="person"><div class="avatar" aria-hidden="true">VC</div><strong>Vik Chaudhary</strong><span class="tbc">Title to confirm</span></div>
+        <div class="person"><div class="avatar" aria-hidden="true">SM</div><strong>Saurabh Mishra</strong><span class="tbc">Title to confirm</span></div>
+        <div class="person"><div class="avatar" aria-hidden="true">MS</div><strong>Mark Shi</strong><span class="tbc">Title to confirm</span></div>
+        <div class="person"><div class="avatar" aria-hidden="true">PG</div><strong>Prashant Gautam</strong><span class="tbc">Title to confirm</span></div>
+        <div class="person"><div class="avatar" aria-hidden="true">NK</div><strong>Nupur Kaudan</strong><span class="tbc">Title to confirm</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="insights" style="padding-top:0">
+    <div class="wrap reveal">
+      <p class="eyebrow">Insights</p>
+      <h2>Engineering perspectives.</h2>
+      <p class="intro">Existing Chiparama articles, carried over.</p>
+      <div class="grid3">
+        <article class="card"><span class="tag" style="color:var(--blue)">TRENDS</span><h3>Semiconductor trends: 2025 and beyond</h3><p>3D architectures, AI accelerators and supply chains.</p></article>
+        <article class="card"><span class="tag" style="color:var(--blue)">CUSTOM SILICON</span><h3>Custom chip design for automation</h3><p>When a tailored chip makes sense.</p></article>
+        <article class="card"><span class="tag" style="color:var(--blue)">INDUSTRY</span><h3>Semiconductors in modern technology</h3><p>Their role across consumer, health, auto and IoT.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="dark">
+    <div class="wrap contact reveal">
+      <div>
+        <p class="eyebrow">Start a conversation</p>
+        <h2>Tell us about your program.</h2>
+        <p class="intro">A few lines are enough to start.</p>
+        <dl>
+          <div><dt>Email</dt><dd>[ contact email to confirm ]</dd></div>
+          <div><dt>Phone</dt><dd>[ phone number to confirm ]</dd></div>
+          <div><dt>Offices</dt><dd>[ addresses to confirm ]</dd></div>
+        </dl>
+      </div>
+      <form>
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+        <label>I am interested in
+          <select name="topic"><option>Engineering</option><option>Talent</option><option>Solutions</option><option>Careers</option></select>
+        </label>
+        <label>Program overview<textarea name="message" rows="4" required></textarea></label>
+        <button class="btn primary">Send message</button>
+        <p class="note" role="status">This is a mockup. The form does not send anything.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><h4>HPC-Chiparama</h4><p>Semiconductor engineering, talent and solutions.</p></div>
+      <div><h4>Services</h4><ul><li>Engineering</li><li>Talent</li><li>Solutions</li></ul></div>
+      <div><h4>Company</h4><ul><li>About</li><li>Insights</li><li>Careers</li></ul></div>
+      <div><h4>Legal</h4><ul><li>Privacy policy</li><li>Terms and conditions</li></ul></div>
+    </div>
+    <p class="legal">© 2026 HPC-Chiparama. Mockup for review, not for publication.</p>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const menu = document.querySelector('.menu');
+  const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
+  menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+
+  document.querySelector('form').addEventListener('submit', e => {
+    e.preventDefault();
+    e.target.querySelector('[role=status]').textContent = 'Mockup only: nothing was sent.';
+  });
+
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+    const io = new IntersectionObserver(entries => entries.forEach(x => {
+      if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }
+</script>
+</body>
+</html>
