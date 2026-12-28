@@ -18,7 +18,7 @@ NAV = [("Home", "index"), ("Engineering", "engineering"), ("Talent", "talent"), 
 
 # calm, work-related photos (see images/CREDITS.txt)
 PHOTO = {
-    "engineering": "die", "asic-turnkey": "die", "rtl-architecture": "silver-die", "verification": "connectors",
+    "engineering": "roundtable", "asic-turnkey": "die", "rtl-architecture": "silver-die", "verification": "connectors",
     "dft": "socket", "physical-design": "traces", "analog-mixed-signal": "hero-chip", "fpga-emulation": "board-glow",
     "silicon-embedded": "bench", "talent": "team", "resource-augmentation": "team", "startup-workforce": "planning",
     "solutions": "racks", "ip-eda": "designer", "cloud": "data-hall",
@@ -183,7 +183,7 @@ def build():
     # Home
     home = (SRC / "home.html").read_text().replace("</main>", "")
     cards_html = "".join(
-        f'<a class="card" href="{slug}.html">{thumb(slug)}<span class="tag">{k}</span><h3>{t}</h3><p>{x}</p></a>'
+        f'<a class="card" href="{slug}.html"><span class="tag">{k}</span><h3>{t}</h3><p>{x}</p></a>'
         for slug, k, t, x, _ in ARTICLES[:3])
     caps = "".join(f'<a href="{slug}.html"><h3>{n}</h3><p>{short}</p><span aria-hidden="true">→</span></a>' for slug, n, short, *_ in ENGINEERING)
     face = lambda photo, name: (f'<img src="images/{photo}.webp" alt="" loading="lazy">' if photo
@@ -217,14 +217,16 @@ def build():
         body += section(checks(items), "Scope", "What we do.")
         if extra:
             body += section(cards([(t, x, None) for t, x in extra]), "Markets", "Where it fits.")
-        body += section('<div class="grid4">' + "".join(f'<a class="card" href="{o}.html">{thumb(o)}<h3>{n}</h3><p>{t}</p></a>'
-                        for o, n, t, *_ in ENGINEERING if o != slug) + "</div>", "Related", "Other engineering areas.")
+        body += section('<div class="index-list">' + "".join(f'<a href="{o}.html"><h3>{n}</h3><p>{t}</p><span aria-hidden="true">→</span></a>'
+                        for o, n, t, *_ in ENGINEERING if o != slug)
+                        + '<a href="engineering.html"><h3>All engineering</h3><p>See the eight areas together.</p><span aria-hidden="true">→</span></a></div>',
+                        "Related", "Other engineering areas.")
         body += cta("Have a program in mind?", "A few lines about it are enough to start.")
         page(slug, f"{name} | HPC Chiparama", lead, body, section="engineering")
 
     # Talent
     body = hero("Talent", "The people your program needs.", "Add specialists, stand up a team, or have one built and handed over.")
-    body += section(cards([(n, s, slug) for slug, n, s in TALENT]))
+    body += section(cards([(n, s, slug) for slug, n, s in TALENT], photos=False))
     body += cta("Need people on your program?", "Tell us the roles, the timing and the location.", "Build your team")
     page("talent", "Talent | HPC Chiparama", "Resource augmentation and Startup Workforce.", body)
 
@@ -250,7 +252,7 @@ def build():
 
     # Solutions
     body = hero("Solutions", "Help with everything around the design.", "Buying IP and tools, and running the cloud they depend on.")
-    body += section(cards([(n, s, slug) for slug, n, s in SOLUTIONS]))
+    body += section(cards([(n, s, slug) for slug, n, s in SOLUTIONS], photos=False))
     body += cta("Tell us what is slowing you down.", "Tools, licences or infrastructure: start with the problem.")
     page("solutions", "Solutions | HPC Chiparama", "IP and EDA procurement and cloud infrastructure services.", body)
 
