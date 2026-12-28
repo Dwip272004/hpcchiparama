@@ -8,8 +8,6 @@ LEADERS = [
     ("Mark Shi", None, "VP of Operations", "HPC Americas", None),
     ("Prashant Gautam", "prashant", "Co-Founder", "Chiparama",
      "Semiconductor engineering and business leader focused on delivery partnerships in RTL, verification, physical design, DFT and STA. Leads growth and operations."),
-    ("Nupur Kaudan", "nupur", "Head of GTM & Growth", "Chiparama",
-     "Go-to-market leader with 16 years across data, technology and intelligence businesses in India and Asia Pacific, including NielsenIQ and IDC. MBA, University of Chicago Booth."),
 ]
 ADVISORS = ["George Apostol", "Frank Sauk", "Shujiro Miyazaki"]
 

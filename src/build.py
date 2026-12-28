@@ -21,7 +21,7 @@ PHOTO = {
     "dft": "socket", "physical-design": "traces", "analog-mixed-signal": "hero-chip", "fpga-emulation": "board-glow",
     "silicon-embedded": "bench", "talent": "team", "resource-augmentation": "team", "startup-workforce": "planning",
     "engagement-models": "roundtable", "solutions": "racks", "ip-eda": "designer", "cloud": "data-hall",
-    "company": "roundtable", "insights": "traces", "careers": "designer", "contact": "team",
+    "company": "roundtable", "insights": "traces", "careers": "designer",
     "insight-first-pass-silicon": "connectors", "insight-dft-early": "socket", "insight-custom-or-fpga": "bench",
     "insight-buying-ip": "die",
 }
@@ -177,7 +177,7 @@ def build():
     shutil.rmtree(OUT / "images", ignore_errors=True)
     (OUT / "images").mkdir()
     used = sorted({f"{n}.webp" for n in PHOTO.values()} | {"bench.webp", "planning.webp", "automotive.webp", "robotics.webp", "board-glow.webp"})
-    for name in ["logo.png", "logo-light.png", "favicon.png", "saurabh.webp", "prashant.webp", "nupur.webp", *used]:
+    for name in ["logo.png", "logo-light.png", "favicon.png", "saurabh.webp", "prashant.webp", *used]:
         shutil.copy(SRC / "images" / name, OUT / "images" / name)
 
     # Home
@@ -306,7 +306,7 @@ def build():
 
     # Contact
     home_contact = (SRC / "contact-form.html").read_text()
-    body = hero("Contact", "Get in touch.", "Tell us about your program, your team or the role you want.") + home_contact
+    body = home_contact
     page("contact", "Contact | HPC Chiparama", "Contact HPC Chiparama.", body)
 
     # Legal: outlines only, the text needs a lawyer
