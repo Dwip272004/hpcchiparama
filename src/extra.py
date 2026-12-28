@@ -23,6 +23,12 @@ def flow(eyebrow, title, stages, note):
             f'<ol>{li}</ol><p class="flow-note">{note}</p></div></section>')
 
 
+def roles(eyebrow, title, rows):
+    li = "".join(f'<li><h3>{a}</h3><p>{b}</p><p class="out"><span>Useful when</span>{c}</p></li>' for a, b, c in rows)
+    return (f'<section class="flow plain" id="roles"><div class="wrap reveal"><p class="eyebrow">{eyebrow}</p><h2>{title}</h2>'
+            f'<ul>{li}</ul></div></section>')
+
+
 def faq(items):
     q = "".join(f"<details><summary>{a}</summary><p>{b}</p></details>" for a, b in items)
     return _wrap(f'<div class="faq">{q}</div>', "Questions", "Frequently asked.")
@@ -50,7 +56,7 @@ EXTRA = {
             ("Who owns the design?", "Ownership and confidentiality terms are set in the agreement for each program."),
         ])),
     "talent": (
-        table("Roles", "Skills you can add.", ["Area", "Typical roles", "Useful when"], [
+        roles("Roles", "Skills you can add.", [
             ("Front end", "Architects, RTL designers, verification engineers", "Features or coverage are behind plan"),
             ("Back end", "DFT, physical design and timing engineers", "Tapeout is near and closure is slow"),
             ("Analog", "Analog and mixed-signal designers", "You need an IP block you cannot buy"),

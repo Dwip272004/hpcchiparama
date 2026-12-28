@@ -341,3 +341,12 @@ section.flow{background:var(--navy);color:#fff}
   .cap-photo{min-height:200px}
   .flow li{grid-template-columns:1fr;gap:6px;padding-left:56px}
 }
+
+/* ---- talent page ---- */
+.jump{scroll-margin-top:100px}
+.jump .wrap:has(a:nth-child(3):last-child){justify-content:flex-start;column-gap:32px}
+#roles{scroll-margin-top:80px}
+.flow.plain ul{list-style:none;padding:0;margin:36px 0 0}
+.flow.plain li{padding:22px 0;border-top:1px solid rgba(255,255,255,.18)}
+.flow.plain li::before,.flow.plain li::after{content:none}
+@media (max-width:900px){.flow.plain li{padding-left:0}}

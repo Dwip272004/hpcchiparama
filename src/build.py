@@ -176,7 +176,7 @@ def build():
     (OUT / "art.js").unlink(missing_ok=True)
     shutil.rmtree(OUT / "images", ignore_errors=True)
     (OUT / "images").mkdir()
-    used = sorted({f"{n}.webp" for n in PHOTO.values()} | {"bench.webp", "planning.webp", "automotive.webp", "robotics.webp", "board-glow.webp"})
+    used = sorted({f"{n}.webp" for n in PHOTO.values()} | {"meeting.webp", "bench.webp", "planning.webp", "automotive.webp", "robotics.webp", "board-glow.webp"})
     for name in ["logo.png", "logo-light.png", "favicon.png", "vik.webp", "saurabh.webp", "prashant.webp", *used]:
         shutil.copy(SRC / "images" / name, OUT / "images" / name)
 
@@ -226,7 +226,24 @@ def build():
 
     # Talent
     body = hero("Talent", "The people your program needs.", "Add specialists, stand up a team, or have one built and handed over.")
-    body += section(cards([(n, s, slug) for slug, n, s in TALENT], photos=False))
+    body += '<nav class="jump" aria-label="Talent services"><div class="wrap">' + "".join(
+        f'<a href="#{slug}">{n}</a>' for slug, n, _ in TALENT) + '<a href="#roles">Skills you can add</a></div></nav>'
+    panels = [
+        ("resource-augmentation", "Resource augmentation", "meeting", "Specialists who work as part of your team.",
+         "Hardware and software talent, screened on the skills your program needs.",
+         ["Contract-to-hire", "Extended team", "Managed service"]),
+        ("startup-workforce", "Startup Workforce", "planning", "One accountable partner for your startup team.",
+         "From workforce plan to a running team, and changes as you grow.",
+         ["Managed hiring", "Flexible workforce", "Managed team or pod", "Build–Operate–Transfer"]),
+    ]
+    rows = "".join(
+        f'<article class="cap" id="{slug}"><div class="cap-photo"><img src="images/{photo}.webp" alt="" loading="lazy"><span aria-hidden="true">{i:02d}</span></div>'
+        f'<div><p class="kicker">{n}</p><h3>{headline}</h3><p>{lead}</p>'
+        f'<ul class="chips">{"".join(f"<li>{x}</li>" for x in items)}</ul>'
+        f'<a class="link" href="{slug}.html">Explore {n} →</a></div></article>'
+        for i, (slug, n, photo, headline, lead, items) in enumerate(panels, 1))
+    body += section(f'<div class="caps">{rows}</div>', "Services", "Two ways we build your team.",
+                    "Add a few specialists, or have a whole team planned, built and run.")
     body += cta("Need people on your program?", "Tell us the roles, the timing and the location.", "Build your team")
     page("talent", "Talent | HPC Chiparama", "Resource augmentation and Startup Workforce.", body)
 
