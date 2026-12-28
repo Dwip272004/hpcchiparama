@@ -8,7 +8,8 @@ import sys
 SRC = Path(__file__).resolve().parent
 OUT = SRC.parent / "site"
 sys.path.insert(0, str(SRC))
-from extra import ARTICLES, EXTRA
+from articles import ARTICLES
+from extra import EXTRA
 from company import LEADERS, advisors, leadership_body
 EXTRA.pop("company", None)
 
@@ -198,7 +199,16 @@ def build():
 
     # Engineering
     body = hero("Engineering", "Digital and analog design, under one roof.", "Join at any stage of the lifecycle, or hand us the whole flow.")
-    body += section(cards([(n, s, slug) for slug, n, s, *_ in ENGINEERING]), "Capabilities", "Eight areas of work.")
+    body += '<nav class="jump" aria-label="Engineering areas"><div class="wrap">' + "".join(
+        f'<a href="#{slug}">{n}</a>' for slug, n, *_ in ENGINEERING) + "</div></nav>"
+    rows = "".join(
+        f'<article class="cap" id="{slug}"><div class="cap-photo">{thumb(slug)}<span aria-hidden="true">{i:02d}</span></div>'
+        f'<div><p class="kicker">{n}</p><h3>{headline}</h3><p>{lead}</p>'
+        f'<ul class="chips">{"".join(f"<li>{x}</li>" for x in items)}</ul>'
+        f'<a class="link" href="{slug}.html">Explore {n} →</a></div></article>'
+        for i, (slug, n, short, headline, lead, items, _) in enumerate(ENGINEERING, 1))
+    body += section(f'<div class="caps">{rows}</div>', "Capabilities", "Eight areas of work.",
+                    "Take one area, several, or the whole flow from specification to silicon.")
     body += cta("Have a design need?", "Tell us the stage you are at and what is in the way.")
     page("engineering", "Engineering | HPC Chiparama", "ASIC, RTL, verification, DFT, physical design, analog, FPGA and embedded.", body)
 
@@ -272,7 +282,7 @@ def build():
 
     for slug, kind, title, summary, parts in ARTICLES:
         body = hero(kind, title, summary, ("Blogs", "blogs"))
-        body += section('<div class="prose">' + "".join(f"<h2>{h}</h2><p>{t}</p>" for h, t in parts) + "</div>")
+        body += section('<div class="prose">' + "".join((f"<h2>{h}</h2>" if h else "") + t for h, t in parts) + "</div>")
         body += cta("Working through this now?", "We can talk it over against your program.")
         page(slug, f"{title} | HPC Chiparama", summary, body, section="blogs")
 

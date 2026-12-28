@@ -17,6 +17,12 @@ def grid(eyebrow, title, items, intro=None):
     return _wrap(f'<div class="grid3">{c}</div>', eyebrow, title, intro)
 
 
+def flow(eyebrow, title, stages, note):
+    li = "".join(f'<li><h3>{a}</h3><p>{b}</p><p class="out"><span>You receive</span>{c}</p></li>' for a, b, c in stages)
+    return (f'<section class="flow"><div class="wrap reveal"><p class="eyebrow">{eyebrow}</p><h2>{title}</h2>'
+            f'<ol>{li}</ol><p class="flow-note">{note}</p></div></section>')
+
+
 def faq(items):
     q = "".join(f"<details><summary>{a}</summary><p>{b}</p></details>" for a, b in items)
     return _wrap(f'<div class="faq">{q}</div>', "Questions", "Frequently asked.")
@@ -24,7 +30,7 @@ def faq(items):
 
 EXTRA = {
     "engineering": (
-        table("Chip design flow", "From specification to silicon.", ["Stage", "What happens", "What you receive"], [
+        flow("Chip design flow", "From specification to silicon.", [
             ("Specification", "Requirements, interfaces, power and performance targets are agreed.", "Specification and program plan"),
             ("Architecture and RTL", "The design is partitioned and written as synthesizable code.", "Micro-architecture notes, RTL, lint and CDC reports"),
             ("Verification", "Behaviour is checked against the specification before manufacture.", "Test plan, testbench, coverage reports"),
@@ -111,27 +117,3 @@ EXTRA = {
             ("I am looking for a job. Where should I go?", 'See the <a href="careers.html">Careers page</a>.'),
         ])),
 }
-
-# (slug, category, title, summary, sections)
-ARTICLES = [
-    ("insight-first-pass-silicon", "Verification", "Planning verification for first-pass silicon", "What to settle before the first testbench is written.", [
-        ("Start from the specification", "A verification plan lists each behaviour the chip must show and how it will be checked. Writing it early exposes unclear requirements while they are still cheap to change."),
-        ("Mix the methods", "Simulation with constrained random stimulus covers broad behaviour. Formal checks suit control logic and protocols. FPGA or emulation runs long software scenarios that simulation cannot."),
-        ("Define done", "Agree the coverage goals, open-bug limits and regression stability needed for tapeout. Review them as the design changes."),
-    ]),
-    ("insight-dft-early", "DFT", "Why design for test belongs at the start", "Late test insertion costs timing, area and schedule.", [
-        ("Test is a design requirement", "Every manufactured part must be screened. Scan chains, memory self-test and test access need pins, area and timing margin."),
-        ("Decide early", "Set fault coverage targets, clocking for test and the test access method during architecture, when changes are simple."),
-        ("Close the loop", "Production test results show which faults appear in real parts. Feed them into the next revision."),
-    ]),
-    ("insight-custom-or-fpga", "Custom silicon", "Custom chip or FPGA: how to decide", "Four questions that shape the choice.", [
-        ("Volume", "A custom chip carries a high one-time cost that is spread over every unit. At low volume an FPGA is often the better buy."),
-        ("Performance and power", "If an FPGA cannot meet the power, speed or size target, custom silicon may be the only route."),
-        ("Change and time", "An FPGA can be updated after shipping and reaches market sooner. A custom chip is fixed once made. Many teams prototype on FPGA first."),
-    ]),
-    ("insight-buying-ip", "IP and tools", "Buying semiconductor IP without surprises", "Check the deliverables and the licence, not only the data sheet.", [
-        ("Ask for evidence", "Request silicon results on a process close to yours, along with the known-issue list."),
-        ("List the deliverables", "Models, constraints, test content, integration guides and support terms should be written into the order."),
-        ("Read the licence", "Confirm the number of projects and sites covered, royalty terms and what happens if the supplier is acquired."),
-    ]),
-]
