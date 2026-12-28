@@ -185,7 +185,7 @@ def build():
     cards_html = "".join(
         f'<a class="card" href="{slug}.html">{thumb(slug)}<span class="tag">{k}</span><h3>{t}</h3><p>{x}</p></a>'
         for slug, k, t, x, _ in ARTICLES[:3])
-    caps = "".join(f'<a class="card" href="{slug}.html">{thumb(slug)}<h3>{n}</h3><p>{short}</p></a>' for slug, n, short, *_ in ENGINEERING)
+    caps = "".join(f'<a href="{slug}.html"><h3>{n}</h3><p>{short}</p><span aria-hidden="true">→</span></a>' for slug, n, short, *_ in ENGINEERING)
     face = lambda photo, name: (f'<img src="images/{photo}.webp" alt="" loading="lazy">' if photo
                                 else f'<span class="mono">{"".join(w[0] for w in name.split())}</span>')
     people = "".join(f'<a href="leadership.html">{face(ph, n)}<strong>{n}</strong><span>{t}, {firm}</span></a>' for n, ph, t, firm, _ in LEADERS)
