@@ -2,7 +2,7 @@
 
 # (name, photo or None, current title at own company, company, biography or None)
 LEADERS = [
-    ("Vik Chaudhary", None, "Founder & CEO", "HPC Americas", None),
+    ("Vik Chaudhary", "vik", "Founder & CEO", "HPC Americas", None),
     ("Saurabh Mishra", "saurabh", "Founder & President", "Chiparama",
      "More than twenty years leading semiconductor engineering teams on ASIC, SoC and embedded programs. Sets the technical and delivery standard across the company’s teams."),
     ("Mark Shi", None, "VP of Operations", "HPC Americas", None),

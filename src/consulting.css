@@ -296,3 +296,5 @@ legend{font-size:.88rem;font-weight:600;margin-bottom:8px}
 
 .facts{grid-template-columns:repeat(4,1fr)}
 @media (max-width:1000px){.facts,.hero-home .facts{grid-template-columns:1fr 1fr}}
+
+.sub{margin:40px 0 16px}

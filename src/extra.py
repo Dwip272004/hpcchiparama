@@ -114,7 +114,7 @@ EXTRA = {
         + grid("What happens next", "Three steps.", [
             ("1. Review", "We read your note and pass it to the right lead."),
             ("2. Call", "We talk through scope, constraints and fit."),
-            ("3. Proposal", "You receive a suggested approach and engagement model."),
+            ("3. Proposal", "You receive a suggested approach."),
         ])
         + faq([
             ("Should I send confidential design data?", "No. Keep the first message general. Share details after a confidentiality agreement."),

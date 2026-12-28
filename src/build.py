@@ -9,7 +9,7 @@ SRC = Path(__file__).resolve().parent
 OUT = SRC.parent / "site"
 sys.path.insert(0, str(SRC))
 from extra import ARTICLES, EXTRA
-from company import LEADERS, leadership_body
+from company import LEADERS, advisors, leadership_body
 EXTRA.pop("company", None)
 
 NAV = [("Home", "index"), ("Engineering", "engineering"), ("Talent", "talent"), ("Solutions", "solutions"),
@@ -20,7 +20,7 @@ PHOTO = {
     "engineering": "die", "asic-turnkey": "die", "rtl-architecture": "silver-die", "verification": "connectors",
     "dft": "socket", "physical-design": "traces", "analog-mixed-signal": "hero-chip", "fpga-emulation": "board-glow",
     "silicon-embedded": "bench", "talent": "team", "resource-augmentation": "team", "startup-workforce": "planning",
-    "engagement-models": "roundtable", "solutions": "racks", "ip-eda": "designer", "cloud": "data-hall",
+    "solutions": "racks", "ip-eda": "designer", "cloud": "data-hall",
     "company": "roundtable", "blogs": "traces", "careers": "designer",
     "insight-first-pass-silicon": "connectors", "insight-dft-early": "socket", "insight-custom-or-fpga": "bench",
     "insight-buying-ip": "die",
@@ -160,7 +160,6 @@ ENGINEERING = [
 TALENT = [
     ("resource-augmentation", "Resource augmentation", "Hardware and software specialists for your team."),
     ("startup-workforce", "Startup Workforce", "One partner to plan, build and run a startup team."),
-    ("engagement-models", "Engagement models", "Defined SOW, augmentation or Build–Operate–Transfer."),
 ]
 
 SOLUTIONS = [
@@ -177,7 +176,7 @@ def build():
     shutil.rmtree(OUT / "images", ignore_errors=True)
     (OUT / "images").mkdir()
     used = sorted({f"{n}.webp" for n in PHOTO.values()} | {"bench.webp", "planning.webp", "automotive.webp", "robotics.webp", "board-glow.webp"})
-    for name in ["logo.png", "logo-light.png", "favicon.png", "saurabh.webp", "prashant.webp", *used]:
+    for name in ["logo.png", "logo-light.png", "favicon.png", "vik.webp", "saurabh.webp", "prashant.webp", *used]:
         shutil.copy(SRC / "images" / name, OUT / "images" / name)
 
     # Home
@@ -189,7 +188,7 @@ def build():
     face = lambda photo, name: (f'<img src="images/{photo}.webp" alt="" loading="lazy">' if photo
                                 else f'<span class="mono">{"".join(w[0] for w in name.split())}</span>')
     people = "".join(f'<a href="leadership.html">{face(ph, n)}<strong>{n}</strong><span>{t}</span></a>' for n, ph, t, firm, _ in LEADERS)
-    home = home.replace("{CAPABILITIES}", caps).replace("{LEADERS}", people)
+    home = home.replace("{CAPABILITIES}", caps).replace("{LEADERS}", people).replace("{ADVISORS}", advisors())
     start = home.index('<section id="insights"')
     g = home.index('<div class="grid3">', start)
     end = home.index('</section>', g)
@@ -208,10 +207,6 @@ def build():
         body += section(checks(items), "Scope", "What we do.")
         if extra:
             body += section(cards([(t, x, None) for t, x in extra]), "Markets", "Where it fits.")
-        body += section(cards([("Defined SOW", "We own an agreed scope, with clear deliverables.", "engagement-models"),
-                               ("Specialist augmentation", "Our engineers work inside your team and flow.", "resource-augmentation"),
-                               ("Build–Operate–Transfer", "We build a team, run it, then hand it over.", "engagement-models")], photos=False),
-                        "How we engage", "Choose the level of ownership.")
         body += section('<div class="grid4">' + "".join(f'<a class="card" href="{o}.html">{thumb(o)}<h3>{n}</h3><p>{t}</p></a>'
                         for o, n, t, *_ in ENGINEERING if o != slug) + "</div>", "Related", "Other engineering areas.")
         body += cta("Have a program in mind?", "A few lines about it are enough to start.")
@@ -221,7 +216,7 @@ def build():
     body = hero("Talent", "The people your program needs.", "Add specialists, stand up a team, or have one built and handed over.")
     body += section(cards([(n, s, slug) for slug, n, s in TALENT]))
     body += cta("Need people on your program?", "Tell us the roles, the timing and the location.", "Build your team")
-    page("talent", "Talent | HPC Chiparama", "Resource augmentation, Startup Workforce and engagement models.", body)
+    page("talent", "Talent | HPC Chiparama", "Resource augmentation and Startup Workforce.", body)
 
     crumb = ("Talent", "talent")
     body = hero("Resource augmentation", "Specialists who work as part of your team.", "Hardware and software talent, screened on the skills your program needs.", crumb)
@@ -242,13 +237,6 @@ def build():
     body += section(checks(["Align", "Design", "Build", "Activate", "Operate"]), "Process", "How it runs.")
     body += cta("Planning your first team?", "Tell us where you are and what you need to ship.", "Plan my workforce")
     page("startup-workforce", "Startup Workforce | HPC Chiparama", "One partner to plan, build and run a startup team.", body, section="talent")
-
-    body = hero("Engagement models", "Choose how much you want to hand over.", "The same engineers, on the model that fits your program.", crumb)
-    body += section(cards([("Defined SOW", "An agreed scope with deliverables and milestones. We own delivery.", None),
-                           ("Specialist augmentation", "Our engineers join your team. You direct the work.", "resource-augmentation"),
-                           ("Build–Operate–Transfer", "We build a team, run it, then transfer it to you.", None)]))
-    body += cta("Not sure which fits?", "Describe the program and we will suggest a model.")
-    page("engagement-models", "Engagement models | HPC Chiparama", "Defined SOW, augmentation and Build-Operate-Transfer.", body, section="talent")
 
     # Solutions
     body = hero("Solutions", "Help with everything around the design.", "Buying IP and tools, and running the cloud they depend on.")
@@ -318,11 +306,11 @@ def build():
     page("404", "Page not found | HPC Chiparama", "Page not found.",
          hero("404", "That page has moved.", "Use the menu, or go back to the home page.") + cta("Back to the start.", "Our services are a click away.", "Go to home page", "index.html"), section="")
 
-    for gone in ["company", "insights"]:
+    for gone in ["company", "insights", "engagement-models"]:
         (OUT / f"{gone}.html").unlink(missing_ok=True)
 
     # 301 redirects from the old URLs (Netlify / Cloudflare Pages format)
-    old = {"/services": "/engineering", "/startup-workforce": "/startup-workforce", "/about": "/", "/company": "/", "/insights": "/blogs",
+    old = {"/services": "/engineering", "/startup-workforce": "/startup-workforce", "/about": "/", "/company": "/", "/insights": "/blogs", "/engagement-models": "/talent",
            "/candidates": "/careers", "/news-blogs": "/blogs", "/blog/*": "/blogs", "/contact": "/contact",
            "/privacy-policy": "/privacy", "/terms-and-conditions": "/terms", "/asic-partnership/": "/asic-turnkey",
            "/resource-augmentation/": "/resource-augmentation", "/analog-and-mixed-signal-design/": "/analog-mixed-signal",

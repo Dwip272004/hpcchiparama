@@ -26,6 +26,11 @@
       "permanent": true
     },
     {
+      "source": "/engagement-models",
+      "destination": "/talent",
+      "permanent": true
+    },
+    {
       "source": "/candidates",
       "destination": "/careers",
       "permanent": true
