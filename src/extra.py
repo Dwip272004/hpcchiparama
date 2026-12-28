@@ -106,17 +106,7 @@ EXTRA = {
             ("What should my application include?", "Your CV, the role, your location and two or three projects you can describe."),
         ])),
     "contact": (
-        grid("Before you write", "What helps us answer.", [
-            ("For a design program", "Chip type, stage, process node if known, and timeline."),
-            ("For talent", "Roles, number of people, location and start date."),
-            ("For IP, tools or cloud", "What you use today, what is up for renewal and the problem to solve."),
-        ])
-        + grid("What happens next", "Three steps.", [
-            ("1. Review", "We read your note and pass it to the right lead."),
-            ("2. Call", "We talk through scope, constraints and fit."),
-            ("3. Proposal", "You receive a suggested approach."),
-        ])
-        + faq([
+        faq([
             ("Should I send confidential design data?", "No. Keep the first message general. Share details after a confidentiality agreement."),
             ("I am looking for a job. Where should I go?", 'See the <a href="careers.html">Careers page</a>.'),
         ])),
