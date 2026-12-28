@@ -46,9 +46,7 @@ def _firm(name, place, text, points):
 
 
 def company_body():
-    facts = ('<div class="band"><dl class="wrap facts">' + "".join(
-        f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in
-        [("HPC established", "2014"), ("Engineering areas", "8"), ("Engagement models", "3")]) + "</dl></div>")
+    facts = '<div class="band"><dl class="wrap facts">' + '<div><dt>[ label to confirm ]</dt><dd>[ figure ]</dd></div>' * 4 + "</dl></div>"
 
     story = ('<section><div class="wrap reveal split2"><div><h2>Built by engineers, for engineering teams.</h2>'
              '<p class="big-text">Critical chip work needs people who understand the milestone, the dependencies and what good execution looks like.</p>'
