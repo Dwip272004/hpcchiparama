@@ -290,3 +290,6 @@ legend{font-size:.88rem;font-weight:600;margin-bottom:8px}
   .index-list a:nth-child(odd){border-right:0}
   .index-list a:nth-last-child(2){border-bottom:1px solid var(--line)}
 }
+
+.facts{grid-template-columns:repeat(3,1fr)}
+@media (max-width:620px){.facts,.hero-home .facts{grid-template-columns:1fr}}

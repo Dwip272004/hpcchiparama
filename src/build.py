@@ -188,7 +188,7 @@ def build():
     caps = "".join(f'<a href="{slug}.html"><h3>{n}</h3><p>{short}</p><span aria-hidden="true">→</span></a>' for slug, n, short, *_ in ENGINEERING)
     face = lambda photo, name: (f'<img src="images/{photo}.webp" alt="" loading="lazy">' if photo
                                 else f'<span class="mono">{"".join(w[0] for w in name.split())}</span>')
-    people = "".join(f'<a href="leadership.html">{face(ph, n)}<strong>{n}</strong><span>{t}, {firm}</span></a>' for n, ph, t, firm, _ in LEADERS)
+    people = "".join(f'<a href="leadership.html">{face(ph, n)}<strong>{n}</strong><span>{t}</span></a>' for n, ph, t, firm, _ in LEADERS)
     home = home.replace("{CAPABILITIES}", caps).replace("{LEADERS}", people)
     start = home.index('<section id="insights"')
     g = home.index('<div class="grid3">', start)
@@ -294,15 +294,15 @@ def build():
         page(slug, f"{title} | HPC Chiparama", summary, body, section="insights")
 
     # Careers
-    jobs = [("Senior Digital IC Design Engineer", "Bangalore, India"), ("Physical Design Engineer", "Smriti Nagar, India"),
-            ("Verification Engineer (UVM)", "Smriti Nagar, India")]
-    body = hero("Careers", "Build semiconductor systems that matter.", "Join senior-led teams in the US and India.")
+    jobs = [("Senior Digital IC Design Engineer", "Bangalore"), ("Physical Design Engineer", "Smriti Nagar"),
+            ("Verification Engineer (UVM)", "Smriti Nagar")]
+    body = hero("Careers", "Build semiconductor systems that matter.", "Join senior-led engineering teams.")
     body += section('<div class="grid3">' + "".join(
         f'<article class="card"><h3>{t}</h3><p>Full time · {loc}</p><p class="more">[ application email to confirm ]</p></article>'
         for t, loc in jobs) + "</div>", "Open roles", "Current openings.", "Listed on chiparama.com. Confirm they are still open before launch.")
     body += section(checks(["Domain screen", "Client alignment", "Interview", "Engagement"]), "Selection", "How selection works.")
     body += cta("See more openings.", "Our job board lists further roles.", "Open the job board", ZOHO)
-    page("careers", "Careers | HPC Chiparama", "Semiconductor engineering jobs in the US and India.", body)
+    page("careers", "Careers | HPC Chiparama", "Semiconductor engineering jobs.", body)
 
     # Contact
     home_contact = (SRC / "contact-form.html").read_text()

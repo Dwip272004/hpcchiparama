@@ -19,9 +19,4 @@
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   }
 
-  // leader filter by company
-  document.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('[data-filter]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    document.querySelectorAll('.profile').forEach(l => { l.hidden = b.dataset.filter !== 'All' && l.dataset.firm !== b.dataset.filter; });
-  }));
 })();

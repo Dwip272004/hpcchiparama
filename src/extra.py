@@ -87,7 +87,7 @@ EXTRA = {
             ("Design", "Analog, mixed-signal, turnkey ASIC", "RTL, verification, DFT, physical design, FPGA, embedded"),
             ("Talent", "Resource augmentation", "Startup Workforce"),
             ("Around the design", "IP and EDA procurement, cloud", "Build–Operate–Transfer"),
-            ("Location", "Danville, California", "Austin, Texas and India"),
+            ("Location", "Danville, California", "Austin, Texas"),
         ])),
     "careers": (
         grid("Disciplines", "Where you could work.", [
