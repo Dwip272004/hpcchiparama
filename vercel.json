@@ -12,7 +12,17 @@
     },
     {
       "source": "/about",
-      "destination": "/company",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/company",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/insights",
+      "destination": "/blogs",
       "permanent": true
     },
     {
@@ -22,12 +32,12 @@
     },
     {
       "source": "/news-blogs",
-      "destination": "/insights",
+      "destination": "/blogs",
       "permanent": true
     },
     {
       "source": "/blog/:path*",
-      "destination": "/insights",
+      "destination": "/blogs",
       "permanent": true
     },
     {

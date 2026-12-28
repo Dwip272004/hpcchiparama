@@ -9,11 +9,11 @@ SRC = Path(__file__).resolve().parent
 OUT = SRC.parent / "site"
 sys.path.insert(0, str(SRC))
 from extra import ARTICLES, EXTRA
-from company import LEADERS, company_body, leadership_body
+from company import LEADERS, leadership_body
 EXTRA.pop("company", None)
 
-NAV = [("Engineering", "engineering"), ("Talent", "talent"), ("Solutions", "solutions"),
-       ("Company", "company"), ("Insights", "insights"), ("Careers", "careers"), ("Contact", "contact")]
+NAV = [("Home", "index"), ("Engineering", "engineering"), ("Talent", "talent"), ("Solutions", "solutions"),
+       ("Blogs", "blogs"), ("Careers", "careers"), ("Contact", "contact")]
 
 # calm, work-related photos (see images/CREDITS.txt)
 PHOTO = {
@@ -21,7 +21,7 @@ PHOTO = {
     "dft": "socket", "physical-design": "traces", "analog-mixed-signal": "hero-chip", "fpga-emulation": "board-glow",
     "silicon-embedded": "bench", "talent": "team", "resource-augmentation": "team", "startup-workforce": "planning",
     "engagement-models": "roundtable", "solutions": "racks", "ip-eda": "designer", "cloud": "data-hall",
-    "company": "roundtable", "insights": "traces", "careers": "designer",
+    "company": "roundtable", "blogs": "traces", "careers": "designer",
     "insight-first-pass-silicon": "connectors", "insight-dft-early": "socket", "insight-custom-or-fpga": "bench",
     "insight-buying-ip": "die",
 }
@@ -74,7 +74,7 @@ def page(slug, title, desc, body, section=None):
     <div class="foot">
       <div><img class="footlogo" src="images/logo-light.png" width="877" height="132" alt="HPC Chiparama Consulting"><p>Semiconductor engineering, talent and solutions.</p></div>
       <div><h4>Services</h4><ul><li><a href="engineering.html">Engineering</a></li><li><a href="talent.html">Talent</a></li><li><a href="solutions.html">Solutions</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="company.html">About</a></li><li><a href="leadership.html">Leadership</a></li><li><a href="insights.html">Insights</a></li><li><a href="careers.html">Careers</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="leadership.html">Leadership</a></li><li><a href="blogs.html">Blogs</a></li><li><a href="careers.html">Careers</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms and conditions</a></li></ul></div>
     </div>
     <p class="legal">© 2026 HPC Chiparama Consulting. Draft for review, not for publication.</p>
@@ -269,29 +269,24 @@ def build():
     body += cta("Planning a move or a clean-up?", "Tell us what you run today.")
     page("cloud", "Cloud infrastructure | HPC Chiparama", "Cloud, DevOps and solutions architecture.", body, section="solutions")
 
-    # Company
-    body = hero("Company", "Two chip teams, now one.", "HPC Americas and Chiparama have merged to form HPC Chiparama Consulting.")
-    body += company_body()
-    body += cta("Work with us.", "Bring us a program, or bring us your talent.", "Get in touch")
-    page("company", "About | HPC Chiparama", "The story, values and people of HPC Chiparama.", body)
-
-    body = hero("Leadership", "Built by engineers, for engineering teams.", "The people leading HPC Chiparama.", ("Company", "company"))
+    # Leadership
+    body = hero("Leadership", "Built by engineers, for engineering teams.", "The people leading HPC Chiparama.")
     body += leadership_body()
-    page("leadership", "Leadership | HPC Chiparama", "Leadership and advisors of HPC Chiparama.", body, section="company")
+    page("leadership", "Leadership | HPC Chiparama", "Leadership and advisors of HPC Chiparama.", body)
 
     # Insights
-    body = hero("Insights", "Engineering perspectives.", "Notes on chip design, test, IP and the choices behind them.")
+    body = hero("Blogs", "Engineering perspectives.", "Notes on chip design, test, IP and the choices behind them.")
     body += section('<div class="grid3">' + "".join(
         f'<a class="card" href="{slug}.html">{thumb(slug)}<span class="tag">{k}</span><h3>{t}</h3><p>{x}</p><span class="more">Read article →</span></a>'
         for slug, k, t, x, _ in ARTICLES) + "</div>")
     body += cta("Have a topic in mind?", "Tell us what you would like our engineers to write about.", "Contact us")
-    page("insights", "Insights | HPC Chiparama", "Semiconductor engineering perspectives.", body)
+    page("blogs", "Blogs | HPC Chiparama", "Semiconductor engineering perspectives.", body)
 
     for slug, kind, title, summary, parts in ARTICLES:
-        body = hero(kind, title, summary, ("Insights", "insights"))
+        body = hero(kind, title, summary, ("Blogs", "blogs"))
         body += section('<div class="prose">' + "".join(f"<h2>{h}</h2><p>{t}</p>" for h, t in parts) + "</div>")
         body += cta("Working through this now?", "We can talk it over against your program.")
-        page(slug, f"{title} | HPC Chiparama", summary, body, section="insights")
+        page(slug, f"{title} | HPC Chiparama", summary, body, section="blogs")
 
     # Careers
     jobs = [("Senior Digital IC Design Engineer", "Bangalore"), ("Physical Design Engineer", "Smriti Nagar"),
@@ -323,9 +318,12 @@ def build():
     page("404", "Page not found | HPC Chiparama", "Page not found.",
          hero("404", "That page has moved.", "Use the menu, or go back to the home page.") + cta("Back to the start.", "Our services are a click away.", "Go to home page", "index.html"), section="")
 
+    for gone in ["company", "insights"]:
+        (OUT / f"{gone}.html").unlink(missing_ok=True)
+
     # 301 redirects from the old URLs (Netlify / Cloudflare Pages format)
-    old = {"/services": "/engineering", "/startup-workforce": "/startup-workforce", "/about": "/company", "/company": "/company",
-           "/candidates": "/careers", "/news-blogs": "/insights", "/blog/*": "/insights", "/contact": "/contact",
+    old = {"/services": "/engineering", "/startup-workforce": "/startup-workforce", "/about": "/", "/company": "/", "/insights": "/blogs",
+           "/candidates": "/careers", "/news-blogs": "/blogs", "/blog/*": "/blogs", "/contact": "/contact",
            "/privacy-policy": "/privacy", "/terms-and-conditions": "/terms", "/asic-partnership/": "/asic-turnkey",
            "/resource-augmentation/": "/resource-augmentation", "/analog-and-mixed-signal-design/": "/analog-mixed-signal",
            "/ip-eda-consulting/": "/ip-eda", "/cloud-infrastructure-services/": "/cloud", "/contact-us/": "/contact", "/careers/": "/careers"}

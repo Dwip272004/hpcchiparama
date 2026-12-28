@@ -1,8 +1,10 @@
 /services /engineering 301
-/about /company 301
+/about / 301
+/company / 301
+/insights /blogs 301
 /candidates /careers 301
-/news-blogs /insights 301
-/blog/* /insights 301
+/news-blogs /blogs 301
+/blog/* /blogs 301
 /privacy-policy /privacy 301
 /terms-and-conditions /terms 301
 /asic-partnership/ /asic-turnkey 301
