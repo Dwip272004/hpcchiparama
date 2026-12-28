@@ -350,3 +350,51 @@ section.flow{background:var(--navy);color:#fff}
 .flow.plain li{padding:22px 0;border-top:1px solid rgba(255,255,255,.18)}
 .flow.plain li::before,.flow.plain li::after{content:none}
 @media (max-width:900px){.flow.plain li{padding-left:0}}
+
+/* ---- design flow: full-screen, scroll-driven video stages ---- */
+section.stages{background:#111213;color:#fff;padding:0}
+.stages h2{color:#fff;margin:0}
+.stages .eyebrow{color:var(--gold);margin-bottom:4px}
+.track{list-style:none;margin:0;padding:0}
+.slide{position:relative;overflow:hidden}
+.slide video{display:block;width:100%}
+.slide-text{padding:20px clamp(20px,4vw,56px)}
+.slide-text h3{color:#fff;font-size:clamp(1.5rem,3.2vw,2.5rem);margin:6px 0 12px;line-height:1.2}
+.slide-text p{color:#cfd3da;margin:0}
+.slide-text .step{color:var(--gold);font-weight:700;font-size:1.15rem}
+.slide-text .step span{color:#8b9099;font-weight:600}
+.slide-text .out{margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18)}
+.slide-text .out span{display:block;font-size:.75rem;font-weight:700;color:var(--gold)}
+.pin-foot{display:none}
+
+/* with JavaScript: pin to the full screen and step with the scroll */
+.ready .scroller{height:calc(100vh + (var(--n) - 1) * 75vh)}
+.ready .pin{position:sticky;top:0;z-index:15;height:100vh;height:100svh;display:flex;flex-direction:column;background:#111213}
+.pin-head{padding-top:clamp(16px,4vh,40px);box-sizing:border-box;align-self:stretch}
+.ready .viewport{flex:1;min-height:0;overflow:hidden}
+.ready .track{display:flex;flex-direction:column;height:100%;transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.ready .slide{flex:0 0 100%;min-height:0}
+.ready .slide video{position:absolute;right:0;top:50%;transform:translateY(-50%);width:74%;max-height:100%;aspect-ratio:16/9;object-fit:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.ready .slide-text{position:absolute;left:0;top:0;bottom:0;width:38%;display:flex;flex-direction:column;justify-content:center;padding-left:max(20px,calc((100vw - 1240px) / 2))}
+.ready .slide-text>*{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.ready .slide.on .slide-text>*{opacity:1;transform:none;transition-delay:.3s}
+.ready .pin-foot{display:grid;grid-template-columns:1fr auto;column-gap:20px;align-items:center;box-sizing:border-box;align-self:stretch;padding-bottom:clamp(12px,3vh,28px)}
+.controls{display:flex;gap:8px}
+.controls button{width:44px;height:40px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:var(--r);font:inherit;font-weight:700;cursor:pointer}
+.controls button:hover{border-color:var(--gold)}
+.stage-tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.stage-tabs button{background:none;border:0;border-top:2px solid rgba(255,255,255,.2);padding:10px 0 4px;color:#9aa0a9;font:inherit;font-size:.82rem;font-weight:600;text-align:left;line-height:1.3;cursor:pointer;align-self:stretch}
+.stage-tabs button.done{border-color:var(--gold)}
+.stage-tabs button[aria-current="true"]{color:#fff}
+.stages .flow-note{grid-column:1/-1;margin-top:8px}
+@media (max-width:820px){
+  .ready .slide{display:flex;flex-direction:column;justify-content:center}
+  .ready .slide video{position:static;transform:none;width:100%;max-height:48%;flex:0 1 auto;min-height:0;-webkit-mask-image:none;mask-image:none}
+  .ready .slide-text{position:static;width:auto;padding:14px 20px}
+  .stage-tabs{gap:4px}
+  .stage-tabs button{height:14px;padding:0;font-size:0}
+}
+@media (max-height:520px){.pin-head h2,.stages .flow-note{display:none}}
+@media (prefers-reduced-motion:reduce){.ready .track,.ready .slide-text>*{transition:none}}

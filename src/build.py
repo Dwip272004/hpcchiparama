@@ -176,6 +176,7 @@ def build():
     (OUT / "art.js").unlink(missing_ok=True)
     shutil.rmtree(OUT / "images", ignore_errors=True)
     (OUT / "images").mkdir()
+    shutil.copytree(SRC / "videos", OUT / "videos", dirs_exist_ok=True)
     used = sorted({f"{n}.webp" for n in PHOTO.values()} | {"meeting.webp", "bench.webp", "planning.webp", "automotive.webp", "robotics.webp", "board-glow.webp"})
     for name in ["logo.png", "logo-light.png", "favicon.png", "vik.webp", "saurabh.webp", "prashant.webp", *used]:
         shutil.copy(SRC / "images" / name, OUT / "images" / name)

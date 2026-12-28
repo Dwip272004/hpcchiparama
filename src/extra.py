@@ -18,9 +18,23 @@ def grid(eyebrow, title, items, intro=None):
 
 
 def flow(eyebrow, title, stages, note):
-    li = "".join(f'<li><h3>{a}</h3><p>{b}</p><p class="out"><span>You receive</span>{c}</p></li>' for a, b, c in stages)
-    return (f'<section class="flow"><div class="wrap reveal"><p class="eyebrow">{eyebrow}</p><h2>{title}</h2>'
-            f'<ol>{li}</ol><p class="flow-note">{note}</p></div></section>')
+    """Design flow as a sliding set of video stages with the text laid over each one."""
+    n = len(stages)
+    slides = "".join(
+        f'<li class="slide" id="stage-{i}" aria-label="Stage {i} of {n}">'
+        f'<video src="videos/stage-{i}.mp4" muted playsinline preload="{"auto" if i < 3 else "metadata"}" aria-hidden="true"></video>'
+        f'<div class="slide-text"><p class="step">{i:02d}<span> / {n:02d}</span></p><h3>{a}</h3><p>{b}</p>'
+        f'<p class="out"><span>You receive</span>{c}</p></div></li>'
+        for i, (a, b, c) in enumerate(stages, 1))
+    tabs = "".join(f'<button type="button" data-go="{i}"><i></i><span>{a}</span></button>' for i, (a, _, _) in enumerate(stages))
+    return (f'<section class="stages" aria-roledescription="carousel" aria-label="{eyebrow}">'
+            f'<div class="scroller" style="--n:{n}"><div class="pin">'
+            f'<div class="wrap pin-head"><p class="eyebrow">{eyebrow}</p><h2>{title}</h2></div>'
+            f'<div class="viewport"><ul class="track">{slides}</ul></div>'
+            f'<div class="wrap pin-foot"><div class="stage-tabs">{tabs}</div>'
+            f'<div class="controls"><button type="button" data-prev aria-label="Previous stage">↑</button>'
+            f'<button type="button" data-next aria-label="Next stage">↓</button></div>'
+            f'<p class="flow-note">{note}</p></div></div></div></section>')
 
 
 def roles(eyebrow, title, rows):
