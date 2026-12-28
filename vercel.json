@@ -1,0 +1,69 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "site",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/services",
+      "destination": "/engineering",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/company",
+      "permanent": true
+    },
+    {
+      "source": "/candidates",
+      "destination": "/careers",
+      "permanent": true
+    },
+    {
+      "source": "/news-blogs",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/asic-partnership",
+      "destination": "/asic-turnkey",
+      "permanent": true
+    },
+    {
+      "source": "/analog-and-mixed-signal-design",
+      "destination": "/analog-mixed-signal",
+      "permanent": true
+    },
+    {
+      "source": "/ip-eda-consulting",
+      "destination": "/ip-eda",
+      "permanent": true
+    },
+    {
+      "source": "/cloud-infrastructure-services",
+      "destination": "/cloud",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    }
+  ]
+}
