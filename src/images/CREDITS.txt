@@ -20,6 +20,7 @@ lab.webp  https://assets.lummi.ai/assets/QmPEKDRPAdZw97HAmPpY4LKPgh39WDhkrfn9F73
 meeting.webp  https://assets.lummi.ai/assets/QmT82V67rRcrujn6aWP4azZW1HVuG4PLzuC8VgDBetrSJb?auto=format&fm=webp&w=1100&q=62
 
 Leader photos from https://chiparama.com (company site):
-saurabh.webp, prashant.webp
+saurabh.webp
+prashant.webp: photo supplied by the site owner.
 
 vik.webp: photo of Vik Chaudhary supplied by the site owner.
