@@ -113,11 +113,9 @@ document.querySelectorAll('.cine').forEach(function (cine) {
   queue(); sync();
 });
 
-// motion: staggered reveals, drawn flow line, lit statement, gentle parallax, progress bar
+// motion: staggered reveals, drawn flow line, lit statement, once per element
 (function () {
-  var header = document.querySelector('header');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var words = [];
 
   if (!still && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('motion');
@@ -130,15 +128,19 @@ document.querySelectorAll('.cine').forEach(function (cine) {
       var n = 0;
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
-        var el = e.target, delay = Math.min(n++, 7) * 90;
+        var el = e.target, delay = Math.min(n++, 5) * 55;
         io.unobserve(el);
         el.style.setProperty('--d', delay + 'ms');
         el.classList.add('go');
         // hand the element back to its normal styles, so hover effects work
-        setTimeout(function () { el.classList.remove('m', 'go'); el.style.removeProperty('--d'); }, delay + 1700);
+        setTimeout(function () { el.classList.remove('m', 'go'); el.style.removeProperty('--d'); }, delay + 700);
       });
-    }, { rootMargin: '0px 0px -6% 0px' });
-    items.forEach(function (el) { el.classList.add('m'); io.observe(el); });
+    }, { rootMargin: '0px 0px 40px 0px' });
+    // what is already on screen stays put; only content further down animates in
+    items.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add('m'); io.observe(el);
+    });
 
     var trace = document.querySelector('.h-flow ol');
     if (trace) new IntersectionObserver(function (e, o) {
@@ -147,6 +149,7 @@ document.querySelectorAll('.cine').forEach(function (cine) {
 
     var statement = document.querySelector('.h-statement');
     if (statement) {
+      var count = 0;
       (function split(node) {
         [].slice.call(node.childNodes).forEach(function (child) {
           if (child.nodeType !== 3) return split(child);
@@ -154,35 +157,26 @@ document.querySelectorAll('.cine').forEach(function (cine) {
           child.textContent.split(/(\s+)/).forEach(function (part) {
             if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
             var span = document.createElement('span');
-            span.className = 'w'; span.textContent = part; span.style.opacity = 0.14;
-            words.push(span); frag.appendChild(span);
+            span.className = 'w'; span.textContent = part; span.style.transitionDelay = count++ * 35 + 'ms';
+            frag.appendChild(span);
           });
           node.replaceChild(frag, child);
         });
       })(statement);
+      new IntersectionObserver(function (e, o) {
+        if (e[0].isIntersecting) { statement.classList.add('lit'); o.disconnect(); }
+      }, { threshold: 0.4 }).observe(statement);
     }
   }
-
-  var banner = document.querySelector('.page-hero>img'), film = document.querySelector('.cine-film');
-  var ticking = false;
-  function frame() {
-    ticking = false;
-    var y = window.scrollY, h = window.innerHeight;
-    var room = document.documentElement.scrollHeight - h;
-    header.style.setProperty('--p', room > 0 ? Math.min(y / room, 1) : 0);
-    if (still) return;
-    if (y < h * 1.2) {
-      if (banner) banner.style.transform = 'translateY(' + y * 0.28 + 'px)';
-      if (film) film.style.transform = 'translateY(' + y * 0.22 + 'px)';
-    }
-    if (words.length) {
-      var top = words[0].parentElement.closest('.h-statement').getBoundingClientRect().top;
-      var done = Math.max(0, Math.min(1, (h * 0.9 - top) / (h * 0.55)));
-      words.forEach(function (w, i) { w.style.opacity = i / words.length < done ? 1 : 0.14; });
-    }
-  }
-  function queue() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
-  window.addEventListener('scroll', queue, { passive: true });
-  window.addEventListener('resize', queue);
-  frame();
 })();
+
+// contact: preselect the topic the visitor clicked
+(function () {
+  var topic = new URLSearchParams(location.search).get('topic');
+  [].forEach.call(document.querySelectorAll('input[name="topic"]'), function (r) { if (r.value === topic) r.checked = true; });
+})();
+
+// fetch the remaining pictures once the page has loaded, so none arrives late while scrolling
+window.addEventListener('load', function () {
+  [].forEach.call(document.querySelectorAll('img[loading="lazy"]'), function (img) { img.loading = 'eager'; });
+});

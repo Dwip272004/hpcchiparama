@@ -8,6 +8,7 @@ import sys
 SRC = Path(__file__).resolve().parent
 OUT = SRC.parent / "site"
 sys.path.insert(0, str(SRC))
+import hashlib
 from articles import ARTICLES
 from extra import EXTRA
 from company import LEADERS, advisors, leadership_body
@@ -26,6 +27,11 @@ PHOTO = {
     "insight-first-pass-silicon": "connectors", "insight-dft-early": "socket", "insight-custom-or-fpga": "bench",
     "insight-buying-ip": "die",
 }
+
+
+def ver(name):
+    """Changes whenever the file does, so browsers never mix old and new files."""
+    return hashlib.md5((SRC / name).read_bytes()).hexdigest()[:8]
 
 
 def thumb(slug):
@@ -55,7 +61,7 @@ def page(slug, title, desc, body, section=None):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="images/favicon.png" type="image/png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={ver("consulting.css")}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -81,7 +87,7 @@ def page(slug, title, desc, body, section=None):
     <p class="legal">© 2026 HPC Chiparama Consulting. Draft for review, not for publication.</p>
   </div>
 </footer>
-<script src="main.js"></script>
+<script src="main.js?v={ver("main.js")}"></script>
 </body>
 </html>
 """
@@ -115,8 +121,14 @@ def checks(items):
 
 
 def cta(title, text, label="Discuss your program", href="contact.html"):
-    return (f'<section class="cta"><div class="wrap reveal"><h2>{title}</h2><p class="intro">{text}</p>'
-            f'<a class="btn primary" href="{href}">{label}</a></div></section>')
+    rows = ""
+    if href == "contact.html":
+        rows = '<div class="cta-rows">' + "".join(
+            f'<a href="contact.html?topic={n}"><span><strong>{n}</strong>{d}</span><i aria-hidden="true">→</i></a>'
+            for n, d in [("Engineering", "A single block or a whole program"), ("Talent", "Specialists, or a whole team"),
+                         ("Solutions", "IP, tools and cloud")]) + "</div>"
+    return (f'<section class="cta"><div class="wrap reveal cta-panel{"" if rows else " solo"}"><div><p class="mono-tag">Next step</p>'
+            f'<h2>{title}</h2><p class="intro">{text}</p><a class="btn primary" href="{href}">{label} →</a></div>{rows}</div></section>')
 
 
 # ---------------------------------------------------------------- services
@@ -179,7 +191,7 @@ def build():
     shutil.copytree(SRC / "videos", OUT / "videos", dirs_exist_ok=True)
     used = sorted({f"{n}.webp" for n in PHOTO.values()} | {"meeting.webp", "bench.webp", "planning.webp", "automotive.webp", "robotics.webp", "board-glow.webp",
                                                         "silver-die.webp", "hero-chip.webp", "team.webp", "racks.webp", "data-hall.webp"})
-    for name in ["logo.png", "logo-light.png", "favicon.png", "vik.webp", "saurabh.webp", "prashant.webp", *used]:
+    for name in ["logo.png", "logo-light.png", "favicon.png", "circuit-a.svg", "circuit-b.svg", "circuit-dark-a.svg", "circuit-dark-b.svg", "vik.webp", "saurabh.webp", "prashant.webp", *used]:
         shutil.copy(SRC / "images" / name, OUT / "images" / name)
 
     # Home
@@ -191,7 +203,7 @@ def build():
     face = lambda photo, name: (f'<img src="images/{photo}.webp" alt="" loading="lazy">' if photo
                                 else f'<span class="mono">{"".join(w[0] for w in name.split())}</span>')
     people = "".join(f'<a href="leadership.html">{face(ph, n)}<strong>{n}</strong><span>{t}</span></a>' for n, ph, t, firm, _ in LEADERS)
-    home = home.replace("{CAPABILITIES}", caps).replace("{LEADERS}", people).replace("{ADVISORS}", advisors()).replace("{HEADLINES}", "".join(
+    home = home.replace("{CAPABILITIES}", caps).replace("{LEADERS}", people).replace("{ADVISORS}", advisors()).replace("{CTA}", cta("Discuss your program", "Tell us the stage you are at and what is in the way.", "Contact us")).replace("{HEADLINES}", "".join(
         f'<a href="{slug}.html"><strong>{t}</strong><span>{x}</span></a>' for slug, k, t, x, _ in ARTICLES[:3]))
     start = home.index('<section id="insights"')
     g = home.index('<div class="grid3">', start)
