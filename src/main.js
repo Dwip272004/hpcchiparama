@@ -112,3 +112,77 @@ document.querySelectorAll('.cine').forEach(function (cine) {
   if (still) films[0].src = src(5) + '#t=2.9';
   queue(); sync();
 });
+
+// motion: staggered reveals, drawn flow line, lit statement, gentle parallax, progress bar
+(function () {
+  var header = document.querySelector('header');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var words = [];
+
+  if (!still && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('motion');
+
+    var items = [].filter.call(document.querySelectorAll(
+      'main section h2, main section .mono-tag, main section .wrap>.eyebrow, main .intro, .cap-photo, .cap>div:last-child, .card, .h-card, .h-ind, .h-list a, .h-flow li, .h-aside>p, .h-aside>img, .h-aside>.pill, .index-list a, .checks li, .profile, .people-row a, .advisors>div, .faq details, .flow.plain li, .prose>*, .facts>div, tbody tr, .foot>div'
+    ), function (el) { return !el.closest('.stages'); });
+
+    var io = new IntersectionObserver(function (entries) {
+      var n = 0;
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target, delay = Math.min(n++, 7) * 90;
+        io.unobserve(el);
+        el.style.setProperty('--d', delay + 'ms');
+        el.classList.add('go');
+        // hand the element back to its normal styles, so hover effects work
+        setTimeout(function () { el.classList.remove('m', 'go'); el.style.removeProperty('--d'); }, delay + 1700);
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function (el) { el.classList.add('m'); io.observe(el); });
+
+    var trace = document.querySelector('.h-flow ol');
+    if (trace) new IntersectionObserver(function (e, o) {
+      if (e[0].isIntersecting) { trace.classList.add('drawn'); o.disconnect(); }
+    }, { threshold: 0.3 }).observe(trace);
+
+    var statement = document.querySelector('.h-statement');
+    if (statement) {
+      (function split(node) {
+        [].slice.call(node.childNodes).forEach(function (child) {
+          if (child.nodeType !== 3) return split(child);
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
+            var span = document.createElement('span');
+            span.className = 'w'; span.textContent = part; span.style.opacity = 0.14;
+            words.push(span); frag.appendChild(span);
+          });
+          node.replaceChild(frag, child);
+        });
+      })(statement);
+    }
+  }
+
+  var banner = document.querySelector('.page-hero>img'), film = document.querySelector('.cine-film');
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var y = window.scrollY, h = window.innerHeight;
+    var room = document.documentElement.scrollHeight - h;
+    header.style.setProperty('--p', room > 0 ? Math.min(y / room, 1) : 0);
+    if (still) return;
+    if (y < h * 1.2) {
+      if (banner) banner.style.transform = 'translateY(' + y * 0.28 + 'px)';
+      if (film) film.style.transform = 'translateY(' + y * 0.22 + 'px)';
+    }
+    if (words.length) {
+      var top = words[0].parentElement.closest('.h-statement').getBoundingClientRect().top;
+      var done = Math.max(0, Math.min(1, (h * 0.9 - top) / (h * 0.55)));
+      words.forEach(function (w, i) { w.style.opacity = i / words.length < done ? 1 : 0.14; });
+    }
+  }
+  function queue() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  frame();
+})();

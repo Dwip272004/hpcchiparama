@@ -177,14 +177,15 @@ def build():
     shutil.rmtree(OUT / "images", ignore_errors=True)
     (OUT / "images").mkdir()
     shutil.copytree(SRC / "videos", OUT / "videos", dirs_exist_ok=True)
-    used = sorted({f"{n}.webp" for n in PHOTO.values()} | {"meeting.webp", "bench.webp", "planning.webp", "automotive.webp", "robotics.webp", "board-glow.webp"})
+    used = sorted({f"{n}.webp" for n in PHOTO.values()} | {"meeting.webp", "bench.webp", "planning.webp", "automotive.webp", "robotics.webp", "board-glow.webp",
+                                                        "silver-die.webp", "hero-chip.webp", "team.webp", "racks.webp", "data-hall.webp"})
     for name in ["logo.png", "logo-light.png", "favicon.png", "vik.webp", "saurabh.webp", "prashant.webp", *used]:
         shutil.copy(SRC / "images" / name, OUT / "images" / name)
 
     # Home
     home = (SRC / "home.html").read_text().replace("</main>", "")
     cards_html = "".join(
-        f'<a class="card" href="{slug}.html"><span class="tag">{k}</span><h3>{t}</h3><p>{x}</p></a>'
+        f'<a class="card" href="{slug}.html">{thumb(slug)}<span class="tag">{k}</span><h3>{t}</h3><p>{x}</p></a>'
         for slug, k, t, x, _ in ARTICLES[:3])
     caps = "".join(f'<a href="{slug}.html"><h3>{n}</h3><p>{short}</p><span aria-hidden="true">→</span></a>' for slug, n, short, *_ in ENGINEERING)
     face = lambda photo, name: (f'<img src="images/{photo}.webp" alt="" loading="lazy">' if photo

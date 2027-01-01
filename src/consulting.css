@@ -563,3 +563,146 @@ section.flow{background:var(--ink)}
 }
 .page-hero .wrap .eyebrow{border:0;padding:0;color:var(--gold)}
 @media (min-width:1001px){.grid3:has(>:nth-child(2):last-child),.grid3:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}}
+
+/* ---- home below the hero ---- */
+:root{--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.mono-tag{display:block;font-family:var(--mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.pill{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border:1px solid currentColor;border-radius:99px;font-weight:600;font-size:.9rem;transition:background .2s,color .2s,border-color .2s}
+a.pill:hover,.h-card:hover .pill{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+/* large statement */
+.h-statement{font-size:clamp(1.9rem,4.2vw,3.5rem);font-weight:300;line-height:1.18;letter-spacing:-.028em;max-width:24ch}
+.h-statement em{font-style:normal;box-shadow:inset 0 -.12em var(--gold)}
+.h-intro .facts{margin-top:64px;border-top:1px solid var(--line);padding-top:28px}
+.h-intro .facts div{border:0;padding:0}
+.h-intro .facts dd{font-family:var(--mono);font-size:1.25rem}
+.h-intro .facts dt{font-size:.8rem}
+
+/* services: fixed summary beside a running list */
+.h-services{background:var(--ink) radial-gradient(rgba(216,156,16,.16) 1px,transparent 1.4px) 0 0/22px 22px;color:#fff}
+.h-services h2{color:#fff}
+.h-services .mono-tag{color:var(--gold)}
+.h-split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,96px);align-items:start}
+.h-aside{position:sticky;top:110px;background:var(--ink);padding:4px 0 24px}
+.h-aside>p:not(.mono-tag){color:#b9bec7}
+.h-aside img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:26px 0}
+.h-list{counter-reset:cap;background:var(--ink);padding:0 clamp(0px,2vw,24px)}
+.h-list a{counter-increment:cap;display:grid;grid-template-columns:56px 1fr auto;column-gap:16px;align-items:baseline;padding:32px 0;border-top:1px solid rgba(255,255,255,.18)}
+.h-list a:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.h-list a::before{content:counter(cap,decimal-leading-zero);grid-row:span 2;font-family:var(--mono);color:var(--gold);font-size:.85rem}
+.h-list h3{font-weight:300;font-size:clamp(1.4rem,2.4vw,2rem);letter-spacing:-.02em;margin:0;transition:color .2s}
+.h-list p{grid-column:2;color:#a9afb9;margin-top:6px}
+.h-list span{grid-column:3;grid-row:1;color:var(--gold);transition:transform .2s}
+.h-list a:hover h3{color:var(--gold)}
+.h-list a:hover span{transform:translateX(6px)}
+
+/* design flow drawn as a signal trace */
+.h-flow h2,.h-offer h2,.h-apply h2{max-width:22ch;margin-bottom:48px}
+.h-flow ol{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--text)}
+.h-flow li{position:relative}
+.h-flow li::before{content:"";position:absolute;left:0;top:-7px;width:13px;height:13px;border-radius:3px;background:#fff;border:2px solid var(--gold);transition:background .2s}
+.h-flow li:hover::before{background:var(--gold)}
+.h-flow a{display:block;padding:28px 16px 0 0}
+.h-flow b{font-family:var(--mono);font-weight:400;font-size:.8rem;color:var(--muted)}
+.h-flow h3{font-size:1rem;margin:8px 0 6px;line-height:1.3}
+.h-flow p{color:var(--muted);font-size:.86rem;line-height:1.5}
+
+/* three large picture cards */
+.h-offer{background:#f4f3ee radial-gradient(rgba(13,14,16,.11) 1px,transparent 1.3px) 0 0/20px 20px}
+.h-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.h-card{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border-radius:18px;padding:12px 12px 24px}
+.h-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;margin-bottom:22px}
+.h-card>:not(img){margin-left:12px;margin-right:12px}
+.h-card .mono-tag{margin-bottom:8px}
+.h-card h3{font-weight:400;font-size:1.45rem;line-height:1.25}
+.h-card p{color:var(--muted);margin-bottom:22px}
+.h-card .pill{margin-top:auto}
+
+/* industries: tall pictures, words on top */
+.h-apply{background:var(--ink);color:#fff}
+.h-apply h2{color:#fff}
+.h-apply .mono-tag{color:var(--gold)}
+.h-inds{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.h-ind{position:relative;overflow:hidden;border-radius:12px;aspect-ratio:3/4}
+.h-ind img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.7);transition:transform .6s}
+.h-ind:hover img{transform:scale(1.05)}
+.h-ind>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:linear-gradient(0deg,rgba(13,14,16,.94),rgba(13,14,16,0) 62%)}
+.h-ind h3{font-weight:400;font-size:1.3rem;line-height:1.25}
+.h-ind p{color:#cdd1d8;font-size:.9rem}
+
+@media (max-width:1000px){
+  .h-split{grid-template-columns:1fr}
+  .h-aside{position:static}
+  .h-cards{grid-template-columns:1fr}
+  .h-card img{aspect-ratio:16/10}
+  .h-inds{grid-template-columns:1fr 1fr}
+  .h-flow ol{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--text)}
+  .h-flow li::before{left:-7px;top:22px}
+  .h-flow a{padding:16px 0 12px 26px}
+}
+@media (max-width:620px){.h-inds{grid-template-columns:1fr}.h-ind{aspect-ratio:4/3}}
+
+/* ---- motion ---- */
+:root{--ease:cubic-bezier(.16,1,.3,1)}
+.js .reveal{opacity:1;transform:none}
+
+/* reveals: classes are added and then removed by main.js, so nothing stays hidden */
+.m{opacity:0;translate:0 34px;transition:opacity .8s var(--ease),translate 1s var(--ease)!important;transition-delay:var(--d,0ms)!important}
+.m.go{opacity:1;translate:none}
+.m img{clip-path:inset(0 0 100% 0);scale:1.12;transition:clip-path 1.1s var(--ease),scale 1.6s var(--ease)!important;transition-delay:var(--d,0ms)!important}
+.m.go img{clip-path:inset(0);scale:1}
+
+/* design-flow trace draws itself */
+.motion .h-flow ol{position:relative;border-top-color:transparent}
+.motion .h-flow ol::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--text);scale:0 1;transform-origin:left;transition:scale 1.8s var(--ease)}
+.motion .h-flow ol.drawn::before{scale:1}
+@media (max-width:1000px){.motion .h-flow ol{border-left-color:var(--text)}.motion .h-flow ol::before{display:none}}
+
+/* statement lights up word by word as you scroll */
+.w{transition:opacity .3s}
+
+/* opening sequence on every page */
+@keyframes rise{from{opacity:0;translate:0 40px}}
+@keyframes settle{from{scale:1.14;opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  .cine h1,.page-hero h1,.contact-hero h1{animation:rise 1.1s var(--ease) .15s backwards}
+  .cine-row,.page-hero .lead,.contact-hero .lead{animation:rise 1.1s var(--ease) .32s backwards}
+  .page-hero .eyebrow,.page-hero .crumb,.contact-hero .eyebrow{animation:rise 1s var(--ease) backwards}
+  .cine-news a{animation:rise 1s var(--ease) .5s backwards}
+  .cine-news a:nth-child(2){animation-delay:.6s}
+  .cine-news a:nth-child(3){animation-delay:.7s}
+  .contact-hero form{animation:rise 1.2s var(--ease) .3s backwards}
+  .page-hero>img{animation:settle 1.8s var(--ease) backwards}
+  html{view-transition-name:none}
+}
+
+/* change of page: old one lifts away, new one slides up, header stays put */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  html{view-transition-name:root}
+  header{view-transition-name:site-header}
+  ::view-transition-old(root){animation:leave .3s ease both}
+  ::view-transition-new(root){animation:enter .6s var(--ease) .12s both}
+}
+@keyframes leave{to{opacity:0;translate:0 -24px}}
+@keyframes enter{from{opacity:0;translate:0 36px}}
+
+/* reading progress along the header */
+header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--gold);transform:scaleX(var(--p,0));transform-origin:left}
+
+/* hover */
+nav a{position:relative;border-bottom:0}
+nav a::after,header nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);scale:0 1;transform-origin:left;transition:scale .35s var(--ease)}
+nav a:hover::after,nav a[aria-current]::after{scale:1 1}
+.card .thumb,.h-card img,.cap-photo img{transition:transform 1s var(--ease)}
+.card:hover .thumb,.h-card:hover img,.cap:hover .cap-photo img{transform:scale(1.05)}
+.card{overflow:hidden}
+.h-card{overflow:hidden;transition:translate .5s var(--ease),box-shadow .5s}
+.h-card:hover{translate:0 -8px;box-shadow:0 28px 60px rgba(13,14,16,.14)}
+.btn,.pill{position:relative}
+.btn:hover,.pill:hover{translate:0 -2px}
+.btn,.pill{transition:background .25s,color .25s,border-color .25s,translate .25s var(--ease)}
+.index-list a{transition:padding .35s var(--ease),border-color .3s}
+.index-list a:hover{padding-left:14px}
+details[open]>p{animation:rise .5s var(--ease)}
+@media (prefers-reduced-motion:reduce){.m,.m img{opacity:1;translate:none;clip-path:none;scale:none}}
