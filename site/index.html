@@ -13,7 +13,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="index.html"><img src="images/logo.png" width="877" height="132" alt="HPC Chiparama Consulting, home"></a>
+    <a class="logo" href="index.html"><img src="images/logo-light.png" width="877" height="132" alt="HPC Chiparama Consulting, home"></a>
     <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="engineering.html">Engineering</a></li><li><a href="talent.html">Talent</a></li><li><a href="solutions.html">Solutions</a></li><li><a href="blogs.html">Blogs</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
     <a class="btn primary" href="contact.html">Discuss your program</a>
@@ -21,23 +21,32 @@
 </header>
 <main id="main">
 
-  <div class="hero-home">
-    <img class="hero-bg" src="images/traces.webp" alt="" fetchpriority="high">
-    <div class="wrap">
-      <p class="eyebrow">Semiconductor engineering consulting</p>
-      <h1>Semiconductor design engineering, from specification to silicon.</h1>
-      <p class="lead">Digital and analog teams for a single block or a whole program. Engineering, talent, IP and tool procurement, and cloud infrastructure from one firm.</p>
-      <div class="actions">
-        <a class="btn primary" href="contact.html">Discuss your program</a>
-        <a class="btn ghost" href="engineering.html">Our services</a>
-      </div>
-      <dl class="facts">
-        <div><dt>[ label to confirm ]</dt><dd>[ figure ]</dd></div>
-        <div><dt>[ label to confirm ]</dt><dd>[ figure ]</dd></div>
-        <div><dt>[ label to confirm ]</dt><dd>[ figure ]</dd></div>
-        <div><dt>[ label to confirm ]</dt><dd>[ figure ]</dd></div>
-      </dl>
+  <div class="cine">
+    <div class="cine-film" aria-hidden="true">
+      <video class="on" muted playsinline preload="auto" src="videos/stage-1.mp4"></video>
+      <video muted playsinline preload="auto"></video>
     </div>
+    <div class="wrap cine-body">
+      <h1>From specification<br>to silicon.</h1>
+      <div class="cine-row">
+        <p>Semiconductor design engineering, talent and solutions for critical chip programs.</p>
+        <div class="actions">
+          <a class="btn primary" href="engineering.html">Learn more →</a>
+          <a class="btn ghost" href="contact.html">Get in touch →</a>
+        </div>
+      </div>
+      <div class="cine-news"><a href="insight-first-pass-silicon.html"><strong>Planning verification for first-pass silicon</strong><span>What to settle before the first testbench is written.</span></a><a href="insight-dft-early.html"><strong>Why design for test belongs at the start</strong><span>Late test insertion costs timing, area and schedule.</span></a><a href="insight-custom-or-fpga.html"><strong>Custom chip or FPGA: how to decide</strong><span>Four questions that shape the choice.</span></a></div>
+    </div>
+    <button class="cine-pause" type="button" aria-label="Pause background video">❚❚</button>
+  </div>
+
+  <div class="ribbon">
+    <dl class="wrap facts">
+      <div><dt>[ label to confirm ]</dt><dd>[ figure ]</dd></div>
+      <div><dt>[ label to confirm ]</dt><dd>[ figure ]</dd></div>
+      <div><dt>[ label to confirm ]</dt><dd>[ figure ]</dd></div>
+      <div><dt>[ label to confirm ]</dt><dd>[ figure ]</dd></div>
+    </dl>
   </div>
 
   <section class="dark">

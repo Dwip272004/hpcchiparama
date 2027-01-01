@@ -68,3 +68,47 @@ document.querySelectorAll('.stages').forEach(function (section) {
   new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; play(); }, { threshold: 0.4 }).observe(pin);
   update();
 });
+
+// header: clear over the hero, solid once the page moves or the menu opens
+(function () {
+  var header = document.querySelector('header'), menu = document.querySelector('.menu');
+  function paint() { header.classList.toggle('solid', window.scrollY > 20 || menu.getAttribute('aria-expanded') === 'true'); }
+  window.addEventListener('scroll', paint, { passive: true });
+  header.addEventListener('click', paint);
+  paint();
+})();
+
+// home: the seven chip clips play one after another behind the headline
+document.querySelectorAll('.cine').forEach(function (cine) {
+  var films = cine.querySelectorAll('video'), button = cine.querySelector('.cine-pause');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clip = 1, front = 0, paused = still, visible = true;
+  function src(n) { return 'videos/stage-' + n + '.mp4'; }
+  function sync() {
+    var v = films[front];
+    if (!paused && visible && !v.ended) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+    button.textContent = paused ? '▶' : '❚❚';
+    button.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' background video');
+  }
+  function queue() { films[1 - front].src = src(clip % 7 + 1); }
+  films.forEach(function (v) {
+    v.addEventListener('ended', function () {
+      if (v !== films[front]) return;
+      setTimeout(function () {
+        if (paused) return;
+        var next = films[1 - front];
+        clip = clip % 7 + 1; front = 1 - front;
+        next.classList.add('on'); v.classList.remove('on'); sync();
+        setTimeout(queue, 900);
+      }, 600);
+    });
+  });
+  button.addEventListener('click', function () {
+    paused = !paused;
+    if (!paused && films[front].ended) films[front].currentTime = 0;
+    sync();
+  });
+  new IntersectionObserver(function (e) { visible = e[0].isIntersecting; sync(); }).observe(cine);
+  if (still) films[0].src = src(5) + '#t=2.9';
+  queue(); sync();
+});

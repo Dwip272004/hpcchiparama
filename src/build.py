@@ -61,7 +61,7 @@ def page(slug, title, desc, body, section=None):
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="index.html"><img src="images/logo.png" width="877" height="132" alt="HPC Chiparama Consulting, home"></a>
+    <a class="logo" href="index.html"><img src="images/logo-light.png" width="877" height="132" alt="HPC Chiparama Consulting, home"></a>
     <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main"><ul>{links}</ul></nav>
     <a class="btn primary" href="contact.html">Discuss your program</a>
@@ -190,7 +190,8 @@ def build():
     face = lambda photo, name: (f'<img src="images/{photo}.webp" alt="" loading="lazy">' if photo
                                 else f'<span class="mono">{"".join(w[0] for w in name.split())}</span>')
     people = "".join(f'<a href="leadership.html">{face(ph, n)}<strong>{n}</strong><span>{t}</span></a>' for n, ph, t, firm, _ in LEADERS)
-    home = home.replace("{CAPABILITIES}", caps).replace("{LEADERS}", people).replace("{ADVISORS}", advisors())
+    home = home.replace("{CAPABILITIES}", caps).replace("{LEADERS}", people).replace("{ADVISORS}", advisors()).replace("{HEADLINES}", "".join(
+        f'<a href="{slug}.html"><strong>{t}</strong><span>{x}</span></a>' for slug, k, t, x, _ in ARTICLES[:3]))
     start = home.index('<section id="insights"')
     g = home.index('<div class="grid3">', start)
     end = home.index('</section>', g)
